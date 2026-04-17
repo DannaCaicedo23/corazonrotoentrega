@@ -51,23 +51,23 @@ export function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-16">
+    <div className="flex min-h-screen items-center justify-center px-4 py-10 sm:py-16">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <HeartCrack className="w-16 h-16 text-red-600 mx-auto mb-4 animate-pulse" />
-          <h1 className="text-3xl md:text-4xl font-bold text-red-500 mb-2">
+        <div className="mb-6 text-center sm:mb-8">
+          <HeartCrack className="mx-auto mb-4 h-14 w-14 animate-pulse text-red-600 sm:h-16 sm:w-16" />
+          <h1 className="mb-2 text-3xl font-bold text-red-500 sm:text-4xl">
             Registrarse
           </h1>
-          <p className="text-gray-400">
+          <p className="text-sm text-gray-400 sm:text-base">
             Únete a nuestra comunidad del desamor
           </p>
         </div>
 
-        <Card className="bg-black/60 border-red-900/50 p-8">
-          <form onSubmit={handleSubmit} className="space-y-6">
+        <Card className="border-red-900/50 bg-black/60 p-5 sm:p-8">
+          <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
             <div>
-              <Label htmlFor="name" className="text-gray-300 flex items-center gap-2 mb-2">
-                <UserIcon className="w-4 h-4" />
+              <Label htmlFor="name" className="mb-2 flex items-center gap-2 text-gray-300">
+                <UserIcon className="h-4 w-4" />
                 Nombre completo
               </Label>
               <Input
@@ -76,14 +76,14 @@ export function Register() {
                 required
                 value={formData.name}
                 onChange={(e) => handleChange('name', e.target.value)}
-                className="bg-black/40 border-red-900/30 text-white"
+                className="bg-black/40 text-white"
                 placeholder="Juan Pérez"
               />
             </div>
 
             <div>
-              <Label htmlFor="email" className="text-gray-300 flex items-center gap-2 mb-2">
-                <Mail className="w-4 h-4" />
+              <Label htmlFor="email" className="mb-2 flex items-center gap-2 text-gray-300">
+                <Mail className="h-4 w-4" />
                 Email
               </Label>
               <Input
@@ -92,14 +92,14 @@ export function Register() {
                 required
                 value={formData.email}
                 onChange={(e) => handleChange('email', e.target.value)}
-                className="bg-black/40 border-red-900/30 text-white"
+                className="bg-black/40 text-white"
                 placeholder="tu@email.com"
               />
             </div>
 
             <div>
-              <Label htmlFor="phone" className="text-gray-300 flex items-center gap-2 mb-2">
-                <Phone className="w-4 h-4" />
+              <Label htmlFor="phone" className="mb-2 flex items-center gap-2 text-gray-300">
+                <Phone className="h-4 w-4" />
                 Teléfono
               </Label>
               <Input
@@ -108,14 +108,14 @@ export function Register() {
                 required
                 value={formData.phone}
                 onChange={(e) => handleChange('phone', e.target.value)}
-                className="bg-black/40 border-red-900/30 text-white"
+                className="bg-black/40 text-white"
                 placeholder="+57 300 123 4567"
               />
             </div>
 
             <div>
-              <Label htmlFor="password" className="text-gray-300 flex items-center gap-2 mb-2">
-                <Lock className="w-4 h-4" />
+              <Label htmlFor="password" className="mb-2 flex items-center gap-2 text-gray-300">
+                <Lock className="h-4 w-4" />
                 Contraseña
               </Label>
               <Input
@@ -124,14 +124,14 @@ export function Register() {
                 required
                 value={formData.password}
                 onChange={(e) => handleChange('password', e.target.value)}
-                className="bg-black/40 border-red-900/30 text-white"
+                className="bg-black/40 text-white"
                 placeholder="••••••••"
               />
             </div>
 
             <div>
-              <Label htmlFor="confirmPassword" className="text-gray-300 flex items-center gap-2 mb-2">
-                <Lock className="w-4 h-4" />
+              <Label htmlFor="confirmPassword" className="mb-2 flex items-center gap-2 text-gray-300">
+                <Lock className="h-4 w-4" />
                 Confirmar contraseña
               </Label>
               <Input
@@ -140,13 +140,13 @@ export function Register() {
                 required
                 value={formData.confirmPassword}
                 onChange={(e) => handleChange('confirmPassword', e.target.value)}
-                className="bg-black/40 border-red-900/30 text-white"
+                className="bg-black/40 text-white"
                 placeholder="••••••••"
               />
             </div>
 
             {error && (
-              <div className="bg-red-950/50 border border-red-600/50 rounded-lg p-3 text-red-400 text-sm">
+              <div className="rounded-lg border border-red-600/50 bg-red-950/50 p-3 text-sm text-red-400">
                 {error}
               </div>
             )}
@@ -154,28 +154,22 @@ export function Register() {
             <Button
               type="submit"
               disabled={submitting || isLoading}
-              className="w-full bg-red-600 hover:bg-red-700 text-white py-6"
+              className="w-full py-5 text-white sm:py-6"
             >
-              <UserPlus className="w-5 h-5 mr-2" />
+              <UserPlus className="mr-2 h-5 w-5" />
               {submitting ? 'Creando cuenta...' : 'Crear cuenta'}
             </Button>
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-gray-400 text-sm">
+            <p className="text-sm text-gray-400">
               ¿Ya tienes cuenta?{' '}
-              <Link to="/login" className="text-red-400 hover:text-red-300 font-medium">
+              <Link to="/login" className="font-medium text-red-400 hover:text-red-300">
                 Inicia sesión aquí
               </Link>
             </p>
           </div>
         </Card>
-
-        <div className="mt-6 text-center">
-          <p className="text-gray-400 italic text-sm">
-            "Un nuevo corazón roto se une a la familia..."
-          </p>
-        </div>
       </div>
     </div>
   );

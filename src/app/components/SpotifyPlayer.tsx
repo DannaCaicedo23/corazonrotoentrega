@@ -15,36 +15,33 @@ export function SpotifyPlayer() {
   const [isOpen, setIsOpen] = useState(false);
   const [noteIndex, setNoteIndex] = useState(0);
 
-  const moodNote = useMemo(
-    () => moodNotes[noteIndex % moodNotes.length],
-    [noteIndex],
-  );
+  const moodNote = useMemo(() => moodNotes[noteIndex % moodNotes.length], [noteIndex]);
 
   return (
     <>
-      <div className="fixed right-4 bottom-4 z-40">
+      <div className="fixed bottom-4 right-4 z-40 sm:bottom-5 sm:right-5">
         <Button
           type="button"
           size="icon"
           aria-label={isOpen ? 'Minimizar música del desamor' : 'Abrir música del desamor'}
           onClick={() => setIsOpen((value) => !value)}
-          className="size-14 rounded-full border border-red-400/40 bg-black/85 text-red-100 shadow-[0_0_35px_rgba(220,38,38,0.28)] backdrop-blur-md hover:bg-red-950/80"
+          className="h-12 w-12 rounded-full border border-red-400/40 bg-black/85 text-red-100 shadow-[0_0_35px_rgba(220,38,38,0.28)] backdrop-blur-md hover:bg-red-950/80 sm:h-14 sm:w-14"
         >
-          <Music2 className="w-5 h-5 text-red-400" />
+          <Music2 className="h-5 w-5 text-red-400" />
         </Button>
       </div>
 
       <div
-        className={`fixed right-4 z-40 w-[min(92vw,340px)] overflow-hidden rounded-3xl border border-red-900/50 bg-black/92 shadow-[0_18px_65px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-all duration-300 ${
+        className={`fixed bottom-18 left-3 right-3 z-40 overflow-hidden rounded-3xl border border-red-900/50 bg-black/92 shadow-[0_18px_65px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-all duration-300 sm:bottom-20 sm:left-auto sm:right-4 sm:w-[340px] ${
           isOpen
-            ? 'bottom-20 translate-y-0 opacity-100 pointer-events-auto'
-            : 'bottom-20 translate-y-3 opacity-0 pointer-events-none'
+            ? 'translate-y-0 opacity-100 pointer-events-auto'
+            : 'translate-y-3 opacity-0 pointer-events-none'
         }`}
       >
         <div className="flex items-center justify-between gap-3 border-b border-red-900/40 px-4 py-3">
-          <div>
-            <p className="text-sm font-semibold text-red-300">Música del Desamor</p>
-            <p className="text-xs text-gray-400">{moodNote}</p>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-red-300">Música del Desamor</p>
+            <p className="truncate text-xs text-gray-400">{moodNote}</p>
           </div>
 
           <div className="flex items-center gap-1">
@@ -56,7 +53,7 @@ export function SpotifyPlayer() {
               onClick={() => setNoteIndex((value) => value + 1)}
               className="text-gray-400 hover:text-white"
             >
-              <Shuffle className="w-4 h-4" />
+              <Shuffle className="h-4 w-4" />
             </Button>
             <Button
               type="button"
@@ -66,7 +63,7 @@ export function SpotifyPlayer() {
               onClick={() => setIsOpen(false)}
               className="text-gray-400 hover:text-white"
             >
-              <X className="w-4 h-4" />
+              <X className="h-4 w-4" />
             </Button>
           </div>
         </div>
@@ -91,7 +88,7 @@ export function SpotifyPlayer() {
               className="inline-flex shrink-0 items-center gap-1 text-red-300 hover:text-red-200"
             >
               Abrir
-              <ExternalLink className="w-3.5 h-3.5" />
+              <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
